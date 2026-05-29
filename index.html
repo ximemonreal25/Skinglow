@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkinGlow — Skincare para pieles reales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rosa: #f5ccd4;
+      --rosa-light: #fce8ec;
+      --azul: #c5d8e8;
+      --azul-light: #e4eff7;
+      --amarillo: #f5e6c0;
+      --amarillo-light: #fdf4dc;
+      --blanco: #fdfaf8;
+      --texto: #3a2e2e;
+      --texto-suave: #7a6a6a;
+      --acento: #c9889a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--texto);
+      background-color: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    /* ── TEXTURA DE FONDO ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(253, 250, 248, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 136, 154, 0.15);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--acento);
+    }
+
+    .logo span {
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--acento);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--acento);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .blob-rosa {
+      width: 420px;
+      height: 420px;
+      background: var(--rosa);
+      top: -80px;
+      right: -100px;
+      animation: floatBlob 8s ease-in-out infinite;
+    }
+
+    .blob-azul {
+      width: 350px;
+      height: 350px;
+      background: var(--azul);
+      bottom: 0;
+      left: -80px;
+      animation: floatBlob 10s ease-in-out infinite reverse;
+    }
+
+    .blob-amarillo {
+      width: 280px;
+      height: 280px;
+      background: var(--amarillo);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: floatBlob 12s ease-in-out infinite 2s;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.04); }
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--acento);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--texto);
+      margin-bottom: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--acento);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300;
+      color: var(--texto-suave);
+      font-style: italic;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-desc {
+      max-width: 460px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--texto-suave);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      background: var(--acento);
+      color: white;
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.1s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201, 136, 154, 0.35); }
+    .btn-primary:active { transform: translateY(0); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── DECORACIÓN LÍNEA DIVISORA ── */
+    .section-divider {
+      text-align: center;
+      margin: 0 auto 3rem;
+    }
+
+    .section-divider::before {
+      content: '✦';
+      color: var(--acento);
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    /* ── SECCIONES ── */
+    section {
+      padding: 6rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--acento);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--acento);
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+      line-height: 1.8;
+      max-width: 440px;
+    }
+
+    /* ── PRODUCTOS ── */
+    #productos {
+      background: linear-gradient(135deg, var(--rosa-light) 0%, var(--blanco) 60%, var(--azul-light) 100%);
+    }
+
+    .productos-header {
+      max-width: 1100px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .producto-card {
+      background: rgba(253, 250, 248, 0.85);
+      border: 1px solid rgba(201, 136, 154, 0.18);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: default;
+      backdrop-filter: blur(6px);
+    }
+
+    .producto-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 20px 20px 0 0;
+      background: linear-gradient(90deg, var(--rosa), var(--azul));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .producto-card:hover::before { opacity: 1; }
+    .producto-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(201, 136, 154, 0.12);
+    }
+
+    .producto-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .icon-rosa { background: var(--rosa-light); }
+    .icon-azul { background: var(--azul-light); }
+    .icon-amarillo { background: var(--amarillo-light); }
+
+    .producto-nombre {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+      color: var(--texto);
+    }
+
+    .producto-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--acento);
+      background: var(--rosa-light);
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      margin-bottom: 0.8rem;
+    }
+
+    .producto-desc {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      line-height: 1.75;
+    }
+
+    /* ── RUTINAS ── */
+    #rutinas {
+      background: var(--blanco);
+    }
+
+    .rutinas-header {
+      max-width: 1100px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .rutinas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .rutina-card {
+      border-radius: 24px;
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .rutina-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.07);
+    }
+
+    .rutina-grasa { background: linear-gradient(145deg, var(--azul-light), var(--blanco)); border: 1px solid var(--azul); }
+    .rutina-seca  { background: linear-gradient(145deg, var(--amarillo-light), var(--blanco)); border: 1px solid var(--amarillo); }
+    .rutina-sensible { background: linear-gradient(145deg, var(--rosa-light), var(--blanco)); border: 1px solid var(--rosa); }
+
+    .rutina-tipo {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .tipo-azul { color: #6a9ec0; }
+    .tipo-amarillo { color: #c0a050; }
+    .tipo-rosa { color: var(--acento); }
+
+    .rutina-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 1.4rem;
+    }
+
+    .rutina-pasos {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .rutina-pasos li {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      font-size: 0.87rem;
+      color: var(--texto-suave);
+      line-height: 1.6;
+    }
+
+    .paso-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .num-azul { background: var(--azul); color: #4a7e9e; }
+    .num-amarillo { background: var(--amarillo); color: #9a7e30; }
+    .num-rosa { background: var(--rosa); color: var(--acento); }
+
+    /* ── SKIN QUIZ ── */
+    .quiz-wrapper {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      text-align: center;
+    }
+
+    .btn-quiz {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2.2rem;
+      background: transparent;
+      border: 1.5px solid var(--acento);
+      color: var(--acento);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 100px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .btn-quiz:hover {
+      background: var(--acento);
+      color: white;
+    }
+
+    .recomendacion-box {
+      display: none;
+      margin: 1.5rem auto 0;
+      max-width: 500px;
+      background: rgba(253, 250, 248, 0.9);
+      border: 1px solid rgba(201, 136, 154, 0.25);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+      line-height: 1.75;
+      backdrop-filter: blur(8px);
+      animation: fadeUp 0.5s ease;
+    }
+
+    .recomendacion-box.visible { display: block; }
+
+    .recomendacion-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--texto);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── CONTACTO ── */
+    #contacto {
+      background: linear-gradient(145deg, var(--amarillo-light) 0%, var(--blanco) 50%, var(--rosa-light) 100%);
+    }
+
+    .contacto-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contacto-inner .section-desc {
+      margin: 0 auto 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      background: rgba(253, 250, 248, 0.8);
+      border: 1.5px solid rgba(201, 136, 154, 0.2);
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--texto);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      outline: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--acento);
+      box-shadow: 0 0 0 3px rgba(201, 136, 154, 0.12);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #bbb;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .btn-enviar {
+      width: 100%;
+      padding: 1rem;
+      background: var(--acento);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+    }
+
+    .btn-enviar:hover {
+      background: #b8738a;
+      box-shadow: 0 8px 20px rgba(201, 136, 154, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(197, 216, 232, 0.35);
+      border: 1px solid var(--azul);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+      line-height: 1.7;
+    }
+
+    .form-success.visible { display: block; animation: fadeUp 0.5s ease; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid rgba(201, 136, 154, 0.12);
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      letter-spacing: 0.08em;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer span {
+      color: var(--acento);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.4rem; }
+      .nav-links a { font-size: 0.72rem; }
+      section { padding: 4rem 1.2rem; }
+      .hero-title { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Skin<span>Glow</span></div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#rutinas">Rutinas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div class="hero-bg-blob blob-rosa"></div>
+    <div class="hero-bg-blob blob-azul"></div>
+    <div class="hero-bg-blob blob-amarillo"></div>
+
+    <p class="hero-tag">Skincare para pieles reales</p>
+    <h1 class="hero-title">Skin<em>Glow</em></h1>
+    <p class="hero-sub">Tu piel, tal como es. Sin filtros.</p>
+    <p class="hero-desc">
+      Creemos que cuidar tu piel no tiene que ser complicado ni costoso. 
+      Con productos sencillos y rutinas fáciles, ayudamos a que tu piel 
+      se vea linda y tú te sientas cómodo/a en ella — sin dramas ni gastos enormes.
+    </p>
+    <a href="#rutinas" class="btn-primary">Descubre tu rutina</a>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <div class="productos-header">
+      <span class="section-label">Lo que usamos</span>
+      <h2 class="section-title">Productos <em>sencillos</em><br>que sí funcionan</h2>
+      <p class="section-desc">
+        Sin ingredientes raros ni promesas exageradas. Solo lo básico bien hecho.
+      </p>
+    </div>
+
+    <div class="productos-grid">
+      <div class="producto-card">
+        <div class="producto-icon icon-azul">🧴</div>
+        <span class="producto-badge">Paso 1 · Limpieza</span>
+        <h3 class="producto-nombre">Limpiador Facial</h3>
+        <p class="producto-desc">
+          Limpia sin dejar esa sensación de "cara jalada". 
+          Es suave, hace espuma sin resecarte y quita el 
+          maquillaje del día sin necesitar frotar de más. 
+          Lo puedes usar mañana y noche.
+        </p>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-icon icon-rosa">✨</div>
+        <span class="producto-badge">Paso 2 · Tratamiento</span>
+        <h3 class="producto-nombre">Sérum Antiacné</h3>
+        <p class="producto-desc">
+          Ayuda con los granitos sin secarte toda la cara. 
+          Con niacinamida y ácido salicílico a dosis que 
+          funcionan sin irritar. Lo aplicas solo en las 
+          zonas donde lo necesitas, no en toda la cara.
+        </p>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-icon icon-amarillo">💧</div>
+        <span class="producto-badge">Paso 3 · Hidratación</span>
+        <h3 class="producto-nombre">Hidratante</h3>
+        <p class="producto-desc">
+          Ligera, sin olor y sin esa sensación pegajosa que 
+          tanto odiamos. Hidrata de verdad y sirve para todo 
+          tipo de piel. Si tienes piel grasa, tranquila — 
+          esta no te va a brillar más.
+        </p>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-icon icon-azul">☀️</div>
+        <span class="producto-badge">Paso 4 · Protección</span>
+        <h3 class="producto-nombre">Protector Solar</h3>
+        <p class="producto-desc">
+          SPF 50, textura ligera y no deja ese tono blanco 
+          que parece harina. Funciona solo o debajo del maquillaje. 
+          Sí, es el paso que más se olvida y el que más diferencia 
+          hace a largo plazo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUTINAS -->
+  <section id="rutinas">
+    <div class="rutinas-header">
+      <span class="section-label">Rutinas por tipo de piel</span>
+      <h2 class="section-title">Simple, <em>sin complicar</em><br>tu vida</h2>
+      <p class="section-desc">
+        No necesitas 12 pasos. Con esto es más que suficiente para empezar bien.
+      </p>
+    </div>
+
+    <div class="rutinas-grid">
+      <!-- GRASA -->
+      <div class="rutina-card rutina-grasa">
+        <p class="rutina-tipo tipo-azul">Piel Grasa</p>
+        <h3 class="rutina-titulo">Control sin maltratarte</h3>
+        <ul class="rutina-pasos">
+          <li>
+            <span class="paso-num num-azul">1</span>
+            <span><strong>Mañana:</strong> Limpiador suave con espuma, nada muy agresivo o terminarás produciendo más grasa de lo normal.</span>
+          </li>
+          <li>
+            <span class="paso-num num-azul">2</span>
+            <span>Sérum con niacinamida al 5% — ayuda a reducir los poros y controlar el brillo sin resecarte.</span>
+          </li>
+          <li>
+            <span class="paso-num num-azul">3</span>
+            <span>Hidratante en gel, ligero. Sí, la piel grasa también necesita hidratación.</span>
+          </li>
+          <li>
+            <span class="paso-num num-azul">4</span>
+            <span>Protector solar de fórmula oil-free. Este paso no es opcional.</span>
+          </li>
+          <li>
+            <span class="paso-num num-azul">5</span>
+            <span><strong>Noche:</strong> Limpiador + hidratante. Sin más. Déjale descansar a tu piel.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- SECA -->
+      <div class="rutina-card rutina-seca">
+        <p class="rutina-tipo tipo-amarillo">Piel Seca</p>
+        <h3 class="rutina-titulo">Nutrición y calma</h3>
+        <ul class="rutina-pasos">
+          <li>
+            <span class="paso-num num-amarillo">1</span>
+            <span><strong>Mañana:</strong> Limpiador cremoso, sin espuma. Que no te quite la poca hidratación que tienes.</span>
+          </li>
+          <li>
+            <span class="paso-num num-amarillo">2</span>
+            <span>Sérum con ácido hialurónico — aplícalo con la piel un poco húmeda para que absorba mejor.</span>
+          </li>
+          <li>
+            <span class="paso-num num-amarillo">3</span>
+            <span>Hidratante más espesa de lo que crees que necesitas. La piel seca siempre pide más.</span>
+          </li>
+          <li>
+            <span class="paso-num num-amarillo">4</span>
+            <span>Protector solar encima. Ya.</span>
+          </li>
+          <li>
+            <span class="paso-num num-amarillo">5</span>
+            <span><strong>Noche:</strong> Repite el limpiador + hidratante, puedes agregar un aceite facial si sientes la piel muy tirante.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- SENSIBLE -->
+      <div class="rutina-card rutina-sensible">
+        <p class="rutina-tipo tipo-rosa">Piel Sensible</p>
+        <h3 class="rutina-titulo">Menos es más, de verdad</h3>
+        <ul class="rutina-pasos">
+          <li>
+            <span class="paso-num num-rosa">1</span>
+            <span><strong>Mañana:</strong> Agua micelar o limpiador sin fragancia. No te compliques aquí.</span>
+          </li>
+          <li>
+            <span class="paso-num num-rosa">2</span>
+            <span>Hidratante calmante con centella asiática o aloe. Sin alcohol ni perfumes en la lista de ingredientes.</span>
+          </li>
+          <li>
+            <span class="paso-num num-rosa">3</span>
+            <span>Protector solar mineral (con zinc o titanio). Los químicos a veces irritan pieles sensibles.</span>
+          </li>
+          <li>
+            <span class="paso-num num-rosa">4</span>
+            <span><strong>Noche:</strong> Lo mismo pero sin protector. Mantén la rutina corta — mientras menos productos, menos chances de reacciones.</span>
+          </li>
+          <li>
+            <span class="paso-num num-rosa">5</span>
+            <span>Introduce un producto nuevo cada 2 semanas para saber bien qué le cae bien a tu piel.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- QUIZ RÁPIDO -->
+    <div class="quiz-wrapper">
+      <button class="btn-quiz" id="btnQuiz">
+        ✦ &nbsp; Dame una recomendación rápida
+      </button>
+      <div class="recomendacion-box" id="recomendacionBox">
+        <strong id="recoTitulo"></strong>
+        <p id="recoTexto"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="contacto-inner">
+      <span class="section-label">Escríbenos</span>
+      <h2 class="section-title">¿Tienes dudas?<br><em>Con gusto</em> te ayudamos</h2>
+      <p class="section-desc" style="margin: 0.8rem auto 2.5rem;">
+        No somos dermatólogos, pero sí sabemos de pieles reales. 
+        Cuéntanos qué te preocupa y te respondemos sin rollos.
+      </p>
+
+      <div id="contactForm">
+        <div class="form-group">
+          <label for="nombre">Tu nombre</label>
+          <input type="text" id="nombre" placeholder="¿Cómo te llamas?" />
+        </div>
+        <div class="form-group">
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" placeholder="tu@correo.com" />
+        </div>
+        <div class="form-group">
+          <label for="mensaje">¿Qué tienes en mente?</label>
+          <textarea id="mensaje" placeholder="Cuéntanos sobre tu piel, tus dudas o lo que quieras saber..."></textarea>
+        </div>
+        <button class="btn-enviar" onclick="enviarFormulario()">Enviar mensaje</button>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        🌸 &nbsp; <strong style="color: var(--acento); font-family: 'Cormorant Garamond', serif; font-size:1.1rem; display:block; margin-bottom:0.3rem;">¡Gracias por escribirnos!</strong>
+        Recibimos tu mensaje y te respondemos pronto — sin correos automáticos raros, te lo prometemos.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>SkinGlow</span> — Hecho con amor para pieles reales ✦</p>
+  </footer>
+
+  <script>
+    // ── QUIZ DE RECOMENDACIÓN ──
+    const recomendaciones = [
+      {
+        titulo: "🌿 Consejo del día",
+        texto: "Si no sabes por dónde empezar, comienza solo con limpiador + hidratante + protector solar. Tres pasos. Eso ya es una rutina buena. El resto lo puedes agregar poco a poco."
+      },
+      {
+        titulo: "💧 Sobre la hidratación",
+        texto: "Aunque tengas piel grasa, tu piel necesita hidratación. Si te la saltas, produce más grasa para compensar. Busca hidratantes en gel o en suero, se sienten ligeros y no te van a brillar más."
+      },
+      {
+        titulo: "☀️ El protector solar sí importa",
+        texto: "El paso más olvidado y el más importante. El sol envejece la piel más rápido que cualquier otra cosa. No tienes que gastar mucho — uno básico de farmacia con SPF 30 o más ya hace su trabajo."
+      },
+      {
+        titulo: "✨ Para los granitos",
+        texto: "Antes de comprar mil productos anticacné, prueba con niacinamida al 5%. Es gentil, funciona para casi todos los tipos de piel y no irrita. Aplícalo de noche y dale unas 4 semanas para ver resultados."
+      },
+      {
+        titulo: "🧴 Menos es más",
+        texto: "Si tu piel está reaccionando mal o se irrita seguido, reduce tu rutina. A veces el problema es que usamos demasiadas cosas juntas. Empieza de cero con lo básico y ve añadiendo de a poco."
+      },
+      {
+        titulo: "💤 La piel se repara de noche",
+        texto: "Mientras duermes, tu piel trabaja. Por eso la rutina de noche importa. Limpia bien antes de dormir (sí, aunque estés cansado/a) y aplica tu hidratante. Tu piel del día siguiente te lo va a agradecer."
+      }
+    ];
+
+    let recoIndex = 0;
+
+    document.getElementById('btnQuiz').addEventListener('click', function () {
+      const reco = recomendaciones[recoIndex % recomendaciones.length];
+      recoIndex++;
+
+      document.getElementById('recoTitulo').textContent = reco.titulo;
+      document.getElementById('recoTexto').textContent = reco.texto;
+
+      const box = document.getElementById('recomendacionBox');
+      box.classList.remove('visible');
+      void box.offsetWidth; // fuerza reflow para reiniciar animación
+      box.classList.add('visible');
+
+      this.textContent = recoIndex === 1
+        ? '✦   Dame otra'
+        : '✦   Una más';
+    });
+
+    // ── FORMULARIO ──
+    function enviarFormulario() {
+      const nombre  = document.getElementById('nombre').value.trim();
+      const correo  = document.getElementById('correo').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !correo || !mensaje) {
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(el => {
+          if (!el.value.trim()) {
+            el.style.borderColor = '#f5a3b5';
+            setTimeout(() => { el.style.borderColor = ''; }, 2000);
+          }
+        });
+        return;
+      }
+
+      // Simulamos envío
+      document.getElementById('contactForm').style.display = 'none';
+      const success = document.getElementById('formSuccess');
+      success.classList.add('visible');
+    }
+
+    // ── SCROLL SUAVE PARA ACTIVE NAV ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (window.scrollY >= top) current = section.getAttribute('id');
+      });
+
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === `#${current}`) {
+          link.style.color = 'var(--acento)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
